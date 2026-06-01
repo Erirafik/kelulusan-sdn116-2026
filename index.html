@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pengumuman Kelulusan SD NEGERI 116/VII SILIWANGI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Montserrat',sans-serif;
+}
+
+body{
+min-height:100vh;
+background:linear-gradient(135deg,#b30000,#e60000,#ffffff);
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.container{
+width:100%;
+max-width:900px;
+background:white;
+border-radius:25px;
+padding:40px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+animation:fadeIn 1s ease;
+}
+
+.logo{
+width:120px;
+margin-bottom:20px;
+}
+
+h1{
+color:#b30000;
+font-size:32px;
+font-weight:800;
+line-height:1.4;
+margin-bottom:25px;
+}
+
+.subtitle{
+color:#555;
+margin-bottom:30px;
+font-size:16px;
+}
+
+#countdown{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+
+.time-box{
+background:#b30000;
+color:white;
+padding:20px;
+border-radius:15px;
+min-width:120px;
+animation:pulse 1.5s infinite;
+}
+
+.time-box span{
+display:block;
+font-size:36px;
+font-weight:800;
+}
+
+.time-box small{
+font-size:14px;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
+}
+
+.form-section{
+display:none;
+margin-top:20px;
+}
+
+label{
+font-weight:600;
+display:block;
+margin-bottom:10px;
+color:#b30000;
+}
+
+input{
+width:100%;
+padding:15px;
+border:2px solid #ddd;
+border-radius:10px;
+font-size:16px;
+margin-bottom:15px;
+}
+
+button{
+background:#b30000;
+color:white;
+border:none;
+padding:15px 30px;
+border-radius:10px;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#8b0000;
+transform:translateY(-2px);
+}
+
+.result{
+margin-top:25px;
+padding:20px;
+border-radius:15px;
+display:none;
+}
+
+.lulus{
+background:#e8fff0;
+border-left:6px solid green;
+}
+
+.tidak{
+background:#fff0f0;
+border-left:6px solid red;
+}
+
+.nama{
+font-size:24px;
+font-weight:700;
+margin-bottom:10px;
+}
+
+.status{
+font-size:28px;
+font-weight:800;
+}
+
+.catatan{
+margin-top:30px;
+background:#fff5f5;
+padding:20px;
+border-radius:15px;
+text-align:left;
+border-left:6px solid #b30000;
+}
+
+.catatan h3{
+color:#b30000;
+margin-bottom:10px;
+}
+
+footer{
+margin-top:30px;
+color:#777;
+font-size:14px;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:600px){
+h1{
+font-size:24px;
+}
+.time-box{
+min-width:90px;
+}
+.time-box span{
+font-size:28px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="https://iili.io/F91E5EQ.png" class="logo">
+
+<h1>
+PENGUMUMAN KELULUSAN<br>
+SD NEGERI 116/VII SILIWANGI<br>
+TAHUN AJARAN 2025/2026
+</h1>
+
+<div id="countdownSection">
+<p class="subtitle">
+Pengumuman akan dibuka pada<br>
+02 Juni 2026 Pukul 20.00 WIB
+</p>
+
+<div id="countdown">
+<div class="time-box">
+<span id="days">0</span>
+<small>Hari</small>
+</div>
+
+<div class="time-box">
+<span id="hours">0</span>
+<small>Jam</small>
+</div>
+
+<div class="time-box">
+<span id="minutes">0</span>
+<small>Menit</small>
+</div>
+
+<div class="time-box">
+<span id="seconds">0</span>
+<small>Detik</small>
+</div>
+</div>
+</div>
+
+<div class="form-section" id="formSection">
+
+<label>Masukkan NISN Anda:</label>
+
+<input type="text" id="nisn" placeholder="Masukkan NISN">
+
+<button onclick="cekKelulusan()">
+Lihat Hasil Kelulusan
+</button>
+
+<div id="hasil" class="result"></div>
+
+<div class="catatan">
+<h3>📄 Catatan Penting:</h3>
+<p>Peserta didik yang dinyatakan lulus silahkan datang ke sekolah pada Hari Sabtu, 06 Juni 2026.</p>
+<br>
+<p>Nilai hasil TKA akan diumumkan pada hari Rabu, 03 Juni 2026 di sekolah.</p>
+<br>
+<p>Harap menggunakan pakaian sekolah yang rapi dan sopan.</p>
+</div>
+
+</div>
+
+<footer>
+© 2026 SD NEGERI 116/VII SILIWANGI
+</footer>
+
+</div>
+
+<script>
+
+const siswa = {
+"0135286157":["AINI SALMA","LULUS"],
+"3134992115":["AISYAH SALWA","LULUS"],
+"0149092271":["ALDI SAPUTRA","LULUS"],
+"0148873443":["AMRITA AGNESIA CANTIKA","LULUS"],
+"3137478256":["ANDREA MATATIAS LUMBAN RAJA","LULUS"],
+"0138232462":["BIMA PRASETIYO","LULUS"],
+"0143627426":["BINSAR APRILIAN SAMOSIR","LULUS"],
+"3143437506":["CAMELIA MAHARANI HUTASOIT","LULUS"],
+"0124072956":["CELIN DELA CANTIKA .KP","LULUS"],
+"3145175461":["DHEA AMYTA KHAIRUNNISA RAMBE","LULUS"],
+"0145078902":["DIPA PADILA","LULUS"],
+"0145410628":["EDIS MA'ARIF NURINDAH","LULUS"],
+"3134272440":["FANS DIEGO PURBA","LULUS"],
+"0131183029":["FAREL","LULUS"],
+"3147815380":["GYSELA YEVANI SITANGGANG","LULUS"],
+"3143797708":["ICCA AFRINA BR. SIMANUNGKALIT","LULUS"],
+"0145549523":["IQBAL HARIS PRATAMA","LULUS"],
+"0149023977":["KASIH DIANA PUTRI","LULUS"],
+"0145642507":["KELVIN ADITYA","LULUS"],
+"3141978903":["MUHAMMAD FARHAN","LULUS"],
+"0141992793":["NADIN REPALINA SAMOSIR","LULUS"],
+"3141463889":["NENA FERNANDA","LULUS"],
+"3141855690":["RAFAEL.L.SIMARMATA","LULUS"],
+"0142699215":["RANI WIJAYANTI","LULUS"],
+"3143858968":["RENDY APRILIANDO SIMANJUNTAK","LULUS"],
+"0143250484":["RIMA ARESTIA","LULUS"],
+"0145377937":["RINDU SEKAR PUTRI","LULUS"],
+"3148451425":["RUTH MAULISA SINAGA","LULUS"],
+"0146783473":["SAUL ADJI FIRMANTO","LULUS"],
+"0132839147":["SEFTI ATUL KHOLIFAH","LULUS"],
+"3134436989":["SEPTIAN AYATULLAH SAMSURIZAL","LULUS"],
+"0139929545":["SEREN GRASELA PASARIBU","LULUS"],
+"0137356726":["SHANDY ROMERO MALAU","LULUS"],
+"0141564809":["SITI NURJANATUN MAISYAROH","LULUS"],
+"0147060876":["SITI SOLEHATUN MUNAWAROH","LULUS"],
+"3139896716":["WILDAN PIRDAUS","LULUS"],
+"0135544113":["WILLYAM ANUGRAH TRISTAN SIHOMBING","LULUS"],
+"0144817532":["YEREMIA BONISIUS HUTA BALIAN","LULUS"]
+};
+
+const targetDate = new Date("2026-06-02T20:00:00+07:00");
+
+function updateCountdown(){
+
+const now = new Date();
+const distance = targetDate - now;
+
+if(distance <= 0){
+
+document.getElementById("countdownSection").style.display="none";
+document.getElementById("formSection").style.display="block";
+return;
+
+}
+
+const days = Math.floor(distance/(1000*60*60*24));
+const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+const seconds = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("days").innerHTML=days;
+document.getElementById("hours").innerHTML=hours;
+document.getElementById("minutes").innerHTML=minutes;
+document.getElementById("seconds").innerHTML=seconds;
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+function cekKelulusan(){
+
+const nisn = document.getElementById("nisn").value.trim();
+const hasil = document.getElementById("hasil");
+
+if(siswa[nisn]){
+
+hasil.style.display="block";
+hasil.className="result lulus";
+
+hasil.innerHTML=`
+<div class="nama">${siswa[nisn][0]}</div>
+<div class="status">🎓 ${siswa[nisn][1]}</div>
+`;
+
+}else{
+
+hasil.style.display="block";
+hasil.className="result tidak";
+
+hasil.innerHTML=`
+<div class="status">
+❌ Data tidak ditemukan.<br>
+Periksa kembali NISN Anda.
+</div>
+`;
+
+}
+}
+</script>
+
+</body>
+</html>
